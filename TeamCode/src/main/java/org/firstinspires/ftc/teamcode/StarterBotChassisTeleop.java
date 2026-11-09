@@ -59,6 +59,7 @@ public class StarterBotChassisTeleop extends OpMode {
     private DcMotor intake = null;
     private CRServo leftIntakeServo = null;
     private CRServo rightIntakeServo = null;
+    private CRServo pinwheelServo = null;
 
     // Set up a variable for each drive wheel to save power level for telemetry.
     double leftPower;
@@ -83,6 +84,7 @@ public class StarterBotChassisTeleop extends OpMode {
         intake = hardwareMap.get(DcMotorEx.class, "intake");
         leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo");
         rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo");
+        pinwheelServo = hardwareMap.get(CRServo.class, "pinwheel_servo");
 
         /*
          * To drive forward, most robots need the motor on one side to be reversed,
@@ -103,11 +105,13 @@ public class StarterBotChassisTeleop extends OpMode {
         rightDrive.setZeroPowerBehavior(BRAKE);
         intake.setZeroPowerBehavior(BRAKE);
 
+
         /*
          * set Feeders to an initial value to initialize the servo controller
          */
         leftIntakeServo.setPower(0);
         rightIntakeServo.setPower(0);
+        pinwheelServo.setPower(0);
 
         /*
          * Much like our drivetrain motors, we set the right intake servo to reverse so that both
