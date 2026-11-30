@@ -73,7 +73,7 @@ public class BioBuzzStarterBotTeleop extends OpMode {
      * enough to make a successful throw.
      */
     public int LAUNCHER_TARGET_VELOCITY = 1250;
-    public int LAUNCHER_MIN_VELOCITY = 1240;     //1200 inital value
+    public int LAUNCHER_MIN_VELOCITY = 1230;     //1200 inital value
 
     /*
      * These two variables store the power we need to apply to the motors. In other cases, we may
