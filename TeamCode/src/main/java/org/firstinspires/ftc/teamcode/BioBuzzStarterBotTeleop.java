@@ -57,6 +57,7 @@ public class BioBuzzStarterBotTeleop extends OpMode {
     private DcMotor leftDrive = null;
     private DcMotor rightDrive = null;
     private DcMotorEx launcher = null;
+    private DcMotorEx nectarOuttake = null;
     //private DcMotor intake = null;
     private CRServo leftIntakeServo = null;
     private CRServo rightIntakeServo = null;
@@ -101,6 +102,7 @@ public class BioBuzzStarterBotTeleop extends OpMode {
         rightDrive = hardwareMap.get(DcMotor.class, "right_drive");
         //intake = hardwareMap.get(DcMotor.class, "intake");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
+        nectarOuttake = hardwareMap.get(DcMotorEx.class, "nectarOuttake");
         windmillServo = hardwareMap.get(CRServo.class, "windmill");
         leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo");
         rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo");
@@ -167,6 +169,7 @@ public class BioBuzzStarterBotTeleop extends OpMode {
      */
     @Override
     public void start() {
+        setShooterSpeed(LAUNCHER_TARGET_VELOCITY);
     }
 
     /*
@@ -216,6 +219,11 @@ public class BioBuzzStarterBotTeleop extends OpMode {
         leftIntakeServo.setPower(intakePower);
         rightIntakeServo.setPower(intakePower);
 
+        if (gamepad1.aWasPressed()) {
+            setShooterSpeed(LAUNCHER_TARGET_VELOCITY);
+        } else if (gamepad1.bWasPressed()) {
+            setShooterSpeed(0);
+        }
         /*
          * Show motor powers on the Driver Station via telemetry.
          */
@@ -230,6 +238,7 @@ public class BioBuzzStarterBotTeleop extends OpMode {
      */
     @Override
     public void stop() {
+        setShooterSpeed(0);
     }
 
     void arcadeDrive(double forward, double rotate) {
@@ -252,11 +261,11 @@ public class BioBuzzStarterBotTeleop extends OpMode {
          * holding down the right gamepad. If they are, then we want to start spinning up the launcher.
          * Otherwise, we start spinning the launcher down.
          */
-        if (gamepad1.right_bumper) {
-            launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
-        } else {
-            launcher.setVelocity(0);
-        }
+//        if (gamepad1.right_bumper) {
+//            launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
+//        } else {
+//            launcher.setVelocity(0);
+//        }
 
         if (gamepad1.dpadUpWasPressed()) {
             LAUNCHER_TARGET_VELOCITY += 10;
@@ -279,7 +288,7 @@ public class BioBuzzStarterBotTeleop extends OpMode {
          * add some power to the intake power. This can sometimes help dislodge stuck elements from
          * inside the hopper.
          */
-        if (gamepad1.right_bumper && launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) {
+        if (gamepad1.right_bumper && launcher.getVelocity() > LAUNCHER_MIN_VELOCITY && nectarOuttake.getVelocity() > LAUNCHER_MIN_VELOCITY) {
             windmillServo.setPower(1);
             //intakePower += 0.5;
         } else {
@@ -288,5 +297,9 @@ public class BioBuzzStarterBotTeleop extends OpMode {
         //windmillServo.setPower(1);
     }
 
+    void setShooterSpeed(double speed) {
+        launcher.setVelocity(speed);
+        nectarOuttake.setVelocity(speed);
+    }
 
 }
