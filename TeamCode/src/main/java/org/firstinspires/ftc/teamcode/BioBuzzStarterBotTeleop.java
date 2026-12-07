@@ -58,7 +58,7 @@ public class BioBuzzStarterBotTeleop extends OpMode {
     private DcMotor rightDrive = null;
     private DcMotorEx launcher = null;
     private DcMotorEx nectarOuttake = null;
-    //private DcMotor intake = null;
+    private DcMotor intake = null;
     private CRServo leftIntakeServo = null;
     private CRServo rightIntakeServo = null;
     private CRServo windmillServo = null;
@@ -100,7 +100,7 @@ public class BioBuzzStarterBotTeleop extends OpMode {
          */
         leftDrive = hardwareMap.get(DcMotor.class, "left_drive");
         rightDrive = hardwareMap.get(DcMotor.class, "right_drive");
-        //intake = hardwareMap.get(DcMotor.class, "intake");
+        intake = hardwareMap.get(DcMotor.class, "intake");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
         nectarOuttake = hardwareMap.get(DcMotorEx.class, "nectarOuttake");
         windmillServo = hardwareMap.get(CRServo.class, "windmill");
@@ -124,7 +124,7 @@ public class BioBuzzStarterBotTeleop extends OpMode {
          */
         leftDrive.setZeroPowerBehavior(BRAKE);
         rightDrive.setZeroPowerBehavior(BRAKE);
-        //intake.setZeroPowerBehavior(BRAKE);
+        intake.setZeroPowerBehavior(BRAKE);
 
         /*
          * Here we set our launcher to the RUN_USING_ENCODER runmode.
@@ -169,7 +169,8 @@ public class BioBuzzStarterBotTeleop extends OpMode {
      */
     @Override
     public void start() {
-        setShooterSpeed(LAUNCHER_TARGET_VELOCITY);
+
+        //setShooterSpeed(LAUNCHER_TARGET_VELOCITY);
     }
 
     /*
@@ -215,7 +216,7 @@ public class BioBuzzStarterBotTeleop extends OpMode {
          * change the intake power. So we need to give our launch function a chance to modify the
          * variable before we write it to our motor and servos.
          */
-        //intake.setPower(intakePower);
+        intake.setPower(intakePower);
         leftIntakeServo.setPower(intakePower);
         rightIntakeServo.setPower(intakePower);
 
@@ -288,17 +289,18 @@ public class BioBuzzStarterBotTeleop extends OpMode {
          * add some power to the intake power. This can sometimes help dislodge stuck elements from
          * inside the hopper.
          */
-        if (gamepad1.right_bumper && launcher.getVelocity() > LAUNCHER_MIN_VELOCITY && nectarOuttake.getVelocity() > LAUNCHER_MIN_VELOCITY) {
-            windmillServo.setPower(1);
+        if (gamepad1.right_bumper /* && launcher.getVelocity() > LAUNCHER_MIN_VELOCITY && nectarOuttake.getVelocity() > LAUNCHER_MIN_VELOCITY*/) {
+            windmillServo.setPower(-1);
             //intakePower += 0.5;
         } else {
             windmillServo.setPower(0);
         }
+
         //windmillServo.setPower(1);
     }
 
     void setShooterSpeed(double speed) {
-        launcher.setVelocity(speed);
+        launcher.setVelocity(-speed);
         nectarOuttake.setVelocity(speed);
     }
 
